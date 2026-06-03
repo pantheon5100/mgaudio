@@ -1,0 +1,29 @@
+# Core training and inference dependencies.
+# Install a CUDA-matched PyTorch build from https://pytorch.org/get-started/locally/
+# if the default wheel does not match your system.
+torch>=2.1
+torchvision>=0.16
+torchaudio>=2.1
+numpy>=1.24
+scipy>=1.10
+soundfile>=0.12
+safetensors>=0.4
+timm>=0.9
+einops>=0.7
+mmcv==1.7.1
+
+# Audio feature and preprocessing helpers.
+librosa>=0.10
+opencv-python-headless>=4.8
+tqdm>=4.66
+
+# Optional experiment tracking. The code only imports this when --report-to wandb is used.
+wandb>=0.16
+
+# Optional alignment ablations.
+# laion-clap is needed only for --encoder-type clap.
+# DINOv2 alignment uses torch.hub and may require network access when first loaded.
+laion-clap>=1.1.4
+
+# Optional evaluation metrics.
+audioldm_eval @ git+https://github.com/haoheliu/audioldm_eval@8dc07ee7c42f9dc6e295460a1034175a0d49b436
